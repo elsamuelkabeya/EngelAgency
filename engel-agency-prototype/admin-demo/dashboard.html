@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — ENGEL AGENCY Admin Demo</title>
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/typography.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/forms.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="8" fill="#F329A7"/><path d="M14 16h16v4H18v4h10v4H18v4h12v4H14V16z" fill="#08090D"/></svg>
+        </span>
+        <span class="brand__text"><span class="brand__name">ENGEL</span><span class="brand__tag">Admin Demo</span></span>
+      </a>
+      <nav class="admin-nav">
+        <a class="admin-nav__link is-active" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg> Dashboard</a>
+        <a class="admin-nav__link" href="enquiries.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Enquiries</a>
+        <a class="admin-nav__link" href="customers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Customers</a>
+      </nav>
+      <div class="admin-sidebar__footer">
+        <button class="btn btn--outline-light btn--sm btn--block" id="logout-btn">Log Out</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <div class="admin-topbar__meta">Demonstration overview</div>
+        </div>
+        <button class="btn btn--outline btn--sm" id="reset-data-btn">Reset Demo Data</button>
+      </div>
+
+      <div class="admin-demo-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>Demonstration data only — not connected to a real customer database. Enquiries submitted via the public website appear here.</span>
+      </div>
+
+      <!-- Stats -->
+      <div class="admin-stats" id="admin-stats">
+        <div class="admin-stat"><div class="admin-stat__label">Total Enquiries</div><div class="admin-stat__value" data-stat="total">—</div></div>
+        <div class="admin-stat"><div class="admin-stat__label">New</div><div class="admin-stat__value" data-stat="new">—</div></div>
+        <div class="admin-stat"><div class="admin-stat__label">In Progress</div><div class="admin-stat__value" data-stat="in-progress">—</div></div>
+        <div class="admin-stat"><div class="admin-stat__label">Completed</div><div class="admin-stat__value" data-stat="completed">—</div></div>
+      </div>
+
+      <!-- Recent -->
+      <div class="admin-panel">
+        <div class="admin-panel__head">
+          <h2>Recent Enquiries</h2>
+          <a href="enquiries.html" class="btn btn--outline btn--sm">View All</a>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Reference</th><th>Service</th><th>Name</th><th>Status</th><th>Created</th><th></th></tr>
+            </thead>
+            <tbody id="recent-enquiries"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- By service -->
+      <div class="admin-panel">
+        <div class="admin-panel__head"><h2>Enquiries by Service</h2></div>
+        <div style="padding: var(--sp-6);" id="by-service"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-storage.js"></script>
+  <script>
+    if (!DemoStorage.isAdminLoggedIn()) location.href = 'login.html';
+
+    const SERVICE_LABELS = {
+      'airport-assistance': 'Airport Assistance',
+      'medical-assistance': 'Medical Assistance',
+      'property-assistance': 'Home & Property',
+      'travel': 'Travel & Tourism',
+      'kenya-experience': 'The Kenya Experience',
+      'kenya-discovery-tour': 'Kenya Discovery Tour',
+      'car-rental': 'Car Rental',
+      'parcel-delivery': 'Parcel Delivery',
+      'general': 'General'
+    };
+
+    function render() {
+      const list = DemoStorage.getEnquiries();
+      const stats = { total: list.length, 'new': 0, 'in-progress': 0, 'completed': 0 };
+      list.forEach(e => { stats[e.status] = (stats[e.status] || 0) + 1; });
+      document.querySelector('[data-stat="total"]').textContent = stats.total;
+      document.querySelector('[data-stat="new"]').textContent = stats['new'];
+      document.querySelector('[data-stat="in-progress"]').textContent = stats['in-progress'];
+      document.querySelector('[data-stat="completed"]').textContent = stats.completed;
+
+      const tbody = document.getElementById('recent-enquiries');
+      tbody.innerHTML = list.slice(0, 5).map(e => `
+        <tr>
+          <td><a href="enquiry-details.html?id=${e.id}">${e.reference}</a></td>
+          <td>${SERVICE_LABELS[e.service] || e.service}</td>
+          <td>${e.name || '—'}</td>
+          <td><span class="pill pill--${e.status === 'new' ? 'magenta' : e.status === 'in-progress' ? 'warning' : 'success'}">${e.status}</span></td>
+          <td>${new Date(e.createdAt).toLocaleDateString()}</td>
+          <td><a href="enquiry-details.html?id=${e.id}">Open</a></td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" style="text-align:center; color: var(--c-text-muted);">No enquiries yet.</td></tr>';
+
+      // By service
+      const counts = {};
+      list.forEach(e => { counts[e.service] = (counts[e.service] || 0) + 1; });
+      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const max = Math.max(1, ...entries.map(e => e[1]));
+      document.getElementById('by-service').innerHTML = entries.map(([k, v]) => `
+        <div style="display:flex; align-items:center; gap: var(--sp-4); margin-bottom: var(--sp-3);">
+          <span style="font-size: var(--fs-sm); width: 180px; flex-shrink:0;">${SERVICE_LABELS[k] || k}</span>
+          <div style="flex:1; height: 10px; background: var(--c-lightgrey); border-radius: var(--r-pill); overflow:hidden;">
+            <div style="width: ${(v/max)*100}%; height:100%; background: var(--c-magenta); border-radius: var(--r-pill);"></div>
+          </div>
+          <span style="font-size: var(--fs-sm); font-weight: var(--fw-semibold); width: 30px; text-align:right;">${v}</span>
+        </div>
+      `).join('') || '<p class="text-muted">No data.</p>';
+    }
+
+    render();
+
+    document.getElementById('reset-data-btn').addEventListener('click', () => {
+      if (confirm('Reset all demo data and restore sample enquiries?')) {
+        DemoStorage.resetDemoData();
+        render();
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      DemoStorage.adminLogout();
+      location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

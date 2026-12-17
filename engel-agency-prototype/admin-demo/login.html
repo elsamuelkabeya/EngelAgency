@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Demo Login — ENGEL AGENCY</title>
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/typography.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/forms.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-login">
+    <div class="admin-login__card">
+      <div class="admin-login__brand">
+        <svg width="48" height="48" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="8" fill="#08090D"/><path d="M14 16h16v4H18v4h10v4H18v4h12v4H14V16z" fill="#F329A7"/></svg>
+        <span class="brand__name">ENGEL AGENCY</span>
+      </div>
+      <h1>Administration Demo</h1>
+      <p class="admin-login__sub">Presentation-only interface. No real authentication.</p>
+
+      <div class="admin-demo-banner" style="margin-bottom: var(--sp-6);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>Demo credentials are prefilled. Click "Sign in" to explore.</span>
+      </div>
+
+      <form id="demo-login-form">
+        <div class="form-field" style="margin-bottom: var(--sp-4);">
+          <label class="form-label" for="demo-email">Email</label>
+          <input class="form-input" type="email" id="demo-email" value="demo@engel-agency.test" readonly />
+        </div>
+        <div class="form-field" style="margin-bottom: var(--sp-6);">
+          <label class="form-label" for="demo-password">Password</label>
+          <input class="form-input" type="password" id="demo-password" value="demo-password" readonly />
+        </div>
+        <button type="submit" class="btn btn--primary btn--block btn--lg">Sign in to Demo</button>
+      </form>
+
+      <p class="form-hint text-center" style="margin-top: var(--sp-6);">
+        <a href="../index.html" style="color: var(--c-magenta);">← Back to public website</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="../assets/js/demo-storage.js"></script>
+  <script>
+    document.getElementById('demo-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      DemoStorage.adminLogin();
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>
